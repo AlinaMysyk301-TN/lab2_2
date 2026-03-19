@@ -1,0 +1,46 @@
+<html>
+<head>
+<title>lab2_2 завдання 2</title>
+</head>
+<body>
+<style>
+  .box {
+    width: 100px;
+    height: 100px;
+    border: 1px solid black;
+    display: inline-block;
+    margin: 10px;
+    background-color: green; /* Початковий колір */
+  }
+</style>
+
+<div id="task2">
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+</div>
+
+<script>
+  const boxes = document.querySelectorAll('.box');
+
+  // Функція для фарбування в червоний 
+  function paintRed() {
+    this.style.backgroundColor = 'red';
+    this.removeEventListener('click', paintRed);
+    this.addEventListener('click', paintGreen);
+  }
+
+  // Функція для повернення в зелений 
+  function paintGreen() {
+    this.style.backgroundColor = 'green';
+    this.removeEventListener('click', paintGreen);
+    this.addEventListener('click', paintRed);
+  }
+
+  // Призначаємо початковий обробник [cite: 10]
+  boxes.forEach(box => {
+    box.addEventListener('click', paintRed);
+  });
+</script>
+</body>
+</html>

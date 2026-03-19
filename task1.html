@@ -1,0 +1,79 @@
+<html>
+<head>
+<title>lab2_2 завдання 1</title>
+</head>
+<body>
+<div id="task1">
+  <img src="https://via.placeholder.com/300" width="300" class="pic">
+  <img src="https://via.placeholder.com/300" width="300" class="pic">
+  <img src="https://via.placeholder.com/300" width="300" class="pic">
+
+  <hr>
+  <a href="https://google.com" class="link">Google</a>
+  <a href="https://github.com" class="link">GitHub</a>
+  <a href="https://ukr.net" class="link">Ukr.net</a>
+
+  <hr>
+  <p id="demo">Тут з'явиться значення input</p>
+  <input type="text" value="Текст 1" class="input-field">
+  <input type="text" value="Текст 2" class="input-field">
+  <input type="text" value="Текст 3" class="input-field">
+
+  <hr>
+  <p class="number-p">4</p> <p class="number-p">9</p>
+  <p class="number-p">16</p>
+</div>
+
+<script>
+  // 1. Вивід width через onclick [cite: 5]
+  const pics = document.querySelectorAll('.pic');
+  pics.forEach(img => {
+    img.onclick = function() {
+      console.log("Ширина картинки:", this.getAttribute('width'));
+    };
+  });
+
+  // 2. addEventListener: href -> title [cite: 6]
+  const links = document.querySelectorAll('.link');
+  function addTitle() {
+    this.title = this.href;
+  }
+  links.forEach(link => {
+    link.addEventListener('mouseover', addTitle);
+  });
+
+  // 3 & 4. Обробка input (перший клік - console, наступні - alert) [cite: 7, 8]
+  const inputs = document.querySelectorAll('.input-field');
+  const demoPar = document.getElementById('demo');
+
+  inputs.forEach(input => {
+    // Функція для першого натискання
+    function firstClick() {
+      console.log("Перше натискання:", this.value);
+      demoPar.textContent = this.value; // Вивід в абзац [cite: 7]
+      
+      // Змінюємо обробник на майбутнє 
+      this.removeEventListener('click', firstClick);
+      this.addEventListener('click', secondClick);
+    }
+
+    function secondClick() {
+      alert("Вміст поля: " + this.value); [cite: 8]
+    }
+
+    input.addEventListener('click', firstClick);
+  });
+
+  // 5. Квадрат числа в параграфі [cite: 9]
+  const numParams = document.querySelectorAll('.number-p');
+  numParams.forEach(p => {
+    p.addEventListener('click', function() {
+      let num = parseInt(this.textContent);
+      if (!isNaN(num)) {
+        this.textContent = Math.pow(num, 2);
+      }
+    });
+  });
+</script>
+</body>
+</html>
